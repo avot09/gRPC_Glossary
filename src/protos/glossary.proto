@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package glossary;
+
+service GlossaryService {
+  // CRUD операции
+  rpc CreateTerm (CreateTermRequest) returns (Term) {}
+  rpc GetTerm (GetTermRequest) returns (Term) {}
+  rpc ListTerms (ListTermsRequest) returns (ListTermsResponse) {}
+  rpc UpdateTerm (UpdateTermRequest) returns (Term) {}
+  rpc DeleteTerm (DeleteTermRequest) returns (DeleteResponse) {}
+  
+  // Поиск по ключевым словам
+  rpc SearchTerms (SearchTermsRequest) returns (ListTermsResponse) {}
+  
+  // Получение категорий
+  rpc GetCategories (Empty) returns (CategoriesResponse) {}
+}
+
+// Сообщения
+message Term {
+  int32 id = 1;
+  string term = 2;
+  string description = 3;
+  string category = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message CreateTermRequest {
+  string term = 1;
+  string description = 2;
+  optional string category = 3;
+}
+
+message GetTermRequest {
+  int32 term_id = 1;
+}
+
+message ListTermsRequest {
+  int32 skip = 1;          // Пагинация
+  int32 limit = 2;
+  optional string category = 3;  // Фильтрация
+}
+
+message ListTermsResponse {
+  repeated Term terms = 1;
+  int32 total_count = 2;
+}
+
+message UpdateTermRequest {
+  int32 term_id = 1;
+  optional string term = 2;       
+  optional string description = 3;
+  optional string category = 4;
+}
+
+message DeleteTermRequest {
+  int32 term_id = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message SearchTermsRequest {
+  string keyword = 1;
+}
+
+message CategoriesResponse {
+  repeated string categories = 1;
+}
+
+message Empty {}
